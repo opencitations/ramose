@@ -198,7 +198,7 @@ class TestApiManagerDisableParams:
             [str(DATA_DIR / "skgif.hf")],
             endpoint_override="http://localhost:9999/sparql",
         )
-        op = mgr.get_op("/skgif/v1/products/https://w3id.org/oc/meta/br/0612058700")
+        op = mgr.get_op("/skg-if/v1/products/https://w3id.org/oc/meta/br/0612058700")
         assert isinstance(op, Operation)
         assert op.disabled_params == {"require", "filter", "sort", "format", "json"}
 

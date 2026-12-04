@@ -171,7 +171,7 @@ def test_formatted_non_200_keeps_converter_body_and_media_type(tmp_path: Path) -
 
     with patch("ramose.operation._http_session") as mock_session:
         mock_session.post.return_value = sparql_response
-        response = _skgif_client(tmp_path).get("/skgif/v1/grants")
+        response = _skgif_client(tmp_path).get("/skg-if/v1/grants")
 
     assert response.status_code == 404
     assert response.headers["Content-Type"] == "application/json"
@@ -183,8 +183,8 @@ def test_formatted_non_200_keeps_converter_body_and_media_type(tmp_path: Path) -
 @pytest.mark.parametrize(
     "path",
     [
-        "/skgif/v1/grants?filter=invalid_field:value",
-        "/skgif/v1/grants?page=1",
+        "/skg-if/v1/grants?filter=invalid_field:value",
+        "/skg-if/v1/grants?page=1",
     ],
 )
 def test_skgif_invalid_request_returns_problem_details(tmp_path: Path, path: str) -> None:

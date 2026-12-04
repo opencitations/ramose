@@ -85,7 +85,7 @@ SKGIF_SHACL_SHAPES = _load_shacl_shapes()
 
 
 def _execute_skgif(skgif_api_manager: APIManager, local_identifier: str, endpoint: str) -> dict:
-    operation = skgif_api_manager.get_op(f"/skgif/v1/{endpoint}/{local_identifier}")
+    operation = skgif_api_manager.get_op(f"/skg-if/v1/{endpoint}/{local_identifier}")
     if not isinstance(operation, Operation):
         msg = f"Operation not found: {local_identifier}"
         raise TypeError(msg)
@@ -113,7 +113,7 @@ def _validate_skgif_shacl(response: dict) -> None:
 SKGIF_CONTEXT = [
     "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
     "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
-    {"@base": "https://w3id.org/skg-if/sandbox/opencitations/"},
+    {"@base": "https://api.opencitations.net/"},
 ]
 
 
@@ -491,7 +491,7 @@ class TestSkgifVenue:
 
 
 CONVERTER_BASE_URL = "https://w3id.org/skg-if/sandbox/oc"
-API_ROOT = "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1"
+API_ROOT = "https://api.opencitations.net/skg-if/v1"
 
 
 def _convert(rows: list[dict[str, str]], endpoint: str, local_identifier: str) -> dict:

@@ -3,11 +3,50 @@
 #
 # SPDX-License-Identifier: ISC
 
-#url /skgif/v1
+#url /skg-if/v1
 #type api
-#base https://w3id.org/skg-if/sandbox/opencitations
+#base https://api.opencitations.net
 #title SKG-IF API for OpenCitations
 #description SKG-IF compliant API exposing OpenCitations bibliographic data as JSON-LD, following the [Scholarly Knowledge Graph Interoperability Framework specification](https://skg-if.github.io/interoperability-framework/).
+
+**Pagination**
+
+The operations that return a list ([/products](#/products), [/persons](#/persons), [/organisations](#/organisations) and [/venues](#/venues)) split it into pages. Two query parameters control them:
+
+- `page_size`: the number of entities per page, 10 by default and 100 at most
+- `page`: the page to return, counting from 1
+
+Example: `/products?page=2&page_size=20`
+
+The `meta` object of the response locates the page within the list. For the request above, on a list of 95 entities, it is:
+
+    "meta": {
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/products?page=2&page_size=20",
+        "entity_type": "search_result_page",
+        "next_page": {
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/products?page=3&page_size=20",
+            "entity_type": "search_result_page"
+        },
+        "prev_page": {
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/products?page=1&page_size=20",
+            "entity_type": "search_result_page"
+        },
+        "part_of": {
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/products",
+            "entity_type": "search_result",
+            "total_items": 95,
+            "first_page": {
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/products?page=1&page_size=20",
+                "entity_type": "search_result_page"
+            },
+            "last_page": {
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/products?page=5&page_size=20",
+                "entity_type": "search_result_page"
+            }
+        }
+    }
+
+A value that is not a positive integer, a `page_size` above 100, or a `page` beyond the last one returns HTTP 422. A list with no entities returns HTTP 404, with `total_items` equal to 0.
 #html_meta_description SKG-IF API for OpenCitations: access bibliographic metadata, citations, authors, and venues as JSON-LD via the Scholarly Knowledge Graph Interoperability Framework.
 #version 1.0.0
 #contacts [contact@opencitations.net](mailto:contact@opencitations.net)
@@ -29,11 +68,11 @@
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/products/https://w3id.org/oc/meta/br/062104388184",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/products/https://w3id.org/oc/meta/br/062104388184",
         "entity_type": "single_entity"
     },
     "@graph": [
@@ -435,24 +474,24 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
 
 **Attribute filters:**
 
-- `product_type`
-- `identifiers.id`
-- `identifiers.scheme`
-- `contributions.by.local_identifier`
-- `contributions.by.identifiers.id`
-- `contributions.by.identifiers.scheme`
-- `contributions.by.family_name`
-- `contributions.by.given_name`
-- `contributions.by.name`
+- `product_type`: the kind of product. One of `literature`, `research data`, `research software` or `other`
+- `identifiers.id`: the value of one of the product's identifiers, such as `10.1162/qss_a_00023`
+- `identifiers.scheme`: the scheme of one of the product's identifiers. One of `doi`, `openalex`, `pmid`, `isbn`, `issn`, `arxiv`, `pmcid` or `jid`
+- `contributions.by.local_identifier`: the OpenCitations Meta IRI of a contributor, such as `https://w3id.org/oc/meta/ra/0614010840729`
+- `contributions.by.identifiers.id`: the value of one of a contributor's identifiers, such as `0000-0003-4747-4708`
+- `contributions.by.identifiers.scheme`: the scheme of one of a contributor's identifiers. One of `orcid` or `crossref`
+- `contributions.by.family_name`: the family name of a contributor
+- `contributions.by.given_name`: the given name of a contributor
+- `contributions.by.name`: the name of a contributor recorded as a single string, such as `Zenodo`
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.title`
-- `cf.contributions_orcid`
-- `cf.cites`
-- `cf.cited_by`
-- `cf.cites_doi`
-- `cf.cited_by_doi`
+- `cf.search.title`: words of the product's title
+- `cf.contributions_orcid`: the ORCID of a contributor, such as `0000-0003-4747-4708`
+- `cf.cites`: the OpenCitations Meta IRI of a product that the results cite
+- `cf.cited_by`: the OpenCitations Meta IRI of a product that cites the results
+- `cf.cites_doi`: the DOI of a product that the results cite
+- `cf.cited_by_doi`: the DOI of a product that cites the results
 #format skg_if,to_skg_if,application/json
 #default_format skg_if
 #call /products?filter=cf.search.title:OpenCitations
@@ -461,22 +500,22 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/products?filter=cf.search.title:OpenCitations",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/products?filter=cf.search.title:OpenCitations",
             "entity_type": "search_result",
             "total_items": 7,
             "first_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
                 "entity_type": "search_result_page"
             },
             "last_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/products?filter=cf.search.title:OpenCitations&page=1&page_size=7",
                 "entity_type": "search_result_page"
             }
         }
@@ -1601,7 +1640,7 @@ WHERE {
     "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
     "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
     {
-      "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+      "@base": "https://api.opencitations.net/"
     }
   ],
   "@graph": [
@@ -1652,23 +1691,24 @@ ORDER BY ?local_identifier ?identifier_scheme ?identifier_value
 #url /persons
 #type operation
 #method get
-#description Returns a list of persons matching the given filters when implemented.
+#description Returns a list of persons matching the given filters.
 #custom_params filter,skgif_filters.persons.yaml,Search filter.
 Format: comma-separated `filter_name:filter_value` pairs (AND logic).
 Filters in the first group use exact matching. For `cf.search.*`, matching is text contains.
+
 **Attribute filters:**
 
-- `identifiers.id`
-- `identifiers.scheme`
-- `given_name`
-- `family_name`
-- `name`
+- `identifiers.id`: the value of one of the person's identifiers, such as `0000-0003-4747-4708`
+- `identifiers.scheme`: the scheme of one of the person's identifiers, currently only `orcid`
+- `given_name`: the person's given name
+- `family_name`: the person's family name
+- `name`: the person's name recorded as a single string
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.family_name`
-- `cf.search.given_name`
-- `cf.search.name`
+- `cf.search.family_name`: words of the person's family name
+- `cf.search.given_name`: words of the person's given name
+- `cf.search.name`: words of the person's name recorded as a single string
 
 #call /persons?filter=cf.search.given_name:Silvio,cf.search.family_name:Peroni
 #format skg_if,to_skg_if,application/json
@@ -1678,14 +1718,14 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-          "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+          "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/persons?filter=cf.search.given_name:Silvio,cf.search.family_name:Peroni&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/persons?filter=cf.search.given_name:Silvio,cf.search.family_name:Peroni&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/persons?filter=cf.search.given_name:Silvio,cf.search.family_name:Peroni",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/persons?filter=cf.search.given_name:Silvio,cf.search.family_name:Peroni",
             "entity_type": "search_result",
             "total_items": 1
         }
@@ -1763,7 +1803,7 @@ ORDER BY ?local_identifier ?identifier_scheme ?identifier_value
     "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
     "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
     {
-      "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+      "@base": "https://api.opencitations.net/"
     }
   ],
   "@graph": [
@@ -1810,19 +1850,20 @@ ORDER BY ?local_identifier ?identifier_scheme ?identifier_value
 #url /organisations
 #type operation
 #method get
-#description Returns a list of organisations matching the given filters when implemented.
+#description Returns a list of organisations matching the given filters.
 #custom_params filter,skgif_filters.organisations.yaml,Search filter.
 Format: comma-separated `filter_name:filter_value` pairs (AND logic).
 Filters in the first group use exact matching. For `cf.search.*`, matching is text contains.
+
 **Attribute filters:**
 
-- `identifiers.id`
-- `identifiers.scheme`
-- `name`
+- `identifiers.id`: the value of one of the organisation's identifiers
+- `identifiers.scheme`: the scheme of one of the organisation's identifiers. One of `crossref` or `orcid`
+- `name`: the organisation's name
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.name`
+- `cf.search.name`: words of the organisation's name
 
 #call /organisations?filter=cf.search.name:Mit Press
 #format skg_if,to_skg_if,application/json
@@ -1832,14 +1873,14 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/organisations?filter=cf.search.name:Mit Press&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/organisations?filter=cf.search.name:Mit Press&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/organisations?filter=cf.search.name:Mit Press",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/organisations?filter=cf.search.name:Mit Press",
             "entity_type": "search_result",
             "total_items": 0
         }
@@ -1916,7 +1957,7 @@ ORDER BY ?local_identifier ?identifier_scheme ?identifier_value
     "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
     "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
     {
-      "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+      "@base": "https://api.opencitations.net/"
     }
   ],
   "@graph": [
@@ -1976,20 +2017,21 @@ ORDER BY ?local_identifier ?identifier_scheme ?identifier_value
 #url /venues
 #type operation
 #method get
-#description Returns a list of venues matching the given filters when implemented.
+#description Returns a list of venues matching the given filters.
 #custom_params filter,skgif_filters.venues.yaml,Search filter.
 Format: comma-separated `filter_name:filter_value` pairs (AND logic).
 Filters in the first group use exact matching. For `cf.search.*`, matching is text contains.
+
 **Attribute filters:**
 
-- `type`
-- `identifiers.scheme`
-- `identifiers.value`
-- `name`
+- `type`: the kind of venue. One of `journal`, `conference`, `book`, `repository`, `other` or `unknown`
+- `identifiers.scheme`: the scheme of one of the venue's identifiers. One of `issn`, `isbn`, `openalex`, `doi`, `jid` or `pmid`
+- `identifiers.value`: the value of one of the venue's identifiers, such as `2641-3337`
+- `name`: the venue's title
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.name`
+- `cf.search.name`: words of the venue's title
 
 #call /venues?filter=cf.search.name:Quantitative Science Studies
 #format skg_if,to_skg_if,application/json
@@ -1999,14 +2041,14 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/venues?filter=cf.search.name:Quantitative Science Studies&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/venues?filter=cf.search.name:Quantitative Science Studies&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/venues?filter=cf.search.name:Quantitative Science Studies",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/venues?filter=cf.search.name:Quantitative Science Studies",
             "entity_type": "search_result",
             "total_items": 0
         }
@@ -2158,22 +2200,22 @@ All filters below are accepted but currently return no matches because OpenCitat
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/grants?filter=grant_number:12345&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/grants?filter=grant_number:12345&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/grants?filter=grant_number:12345",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/grants?filter=grant_number:12345",
             "entity_type": "search_result",
             "total_items": 0,
             "first_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/grants?filter=grant_number:12345&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/grants?filter=grant_number:12345&page=1&page_size=1",
                 "entity_type": "search_result_page"
             },
             "last_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/grants?filter=grant_number:12345&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/grants?filter=grant_number:12345&page=1&page_size=1",
                 "entity_type": "search_result_page"
             }
         }
@@ -2220,22 +2262,22 @@ All filters below are accepted but currently return no matches because OpenCitat
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/datasources?filter=research_product_type:literature",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/datasources?filter=research_product_type:literature",
             "entity_type": "search_result",
             "total_items": 0,
             "first_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
                 "entity_type": "search_result_page"
             },
             "last_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/datasources?filter=research_product_type:literature&page=1&page_size=1",
                 "entity_type": "search_result_page"
             }
         }
@@ -2281,22 +2323,22 @@ All filters below are accepted but currently return no matches because OpenCitat
         "https://w3id.org/skg-if/context/1.1.0/skg-if.json",
         "https://w3id.org/skg-if/context/1.0.0/skg-if-api.json",
         {
-            "@base": "https://w3id.org/skg-if/sandbox/opencitations/"
+            "@base": "https://api.opencitations.net/"
         }
     ],
     "meta": {
-        "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
+        "local_identifier": "https://api.opencitations.net/skg-if/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
         "entity_type": "search_result_page",
         "part_of": {
-            "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/topics?filter=cf.search.labels:biology",
+            "local_identifier": "https://api.opencitations.net/skg-if/v1/topics?filter=cf.search.labels:biology",
             "entity_type": "search_result",
             "total_items": 0,
             "first_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
                 "entity_type": "search_result_page"
             },
             "last_page": {
-                "local_identifier": "https://w3id.org/skg-if/sandbox/opencitations/skgif/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
+                "local_identifier": "https://api.opencitations.net/skg-if/v1/topics?filter=cf.search.labels:biology&page=1&page_size=1",
                 "entity_type": "search_result_page"
             }
         }
