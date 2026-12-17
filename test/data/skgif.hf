@@ -478,16 +478,16 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
 - `identifiers.id`: the value of one of the product's identifiers, such as `10.1162/qss_a_00023`
 - `identifiers.scheme`: the scheme of one of the product's identifiers. One of `doi`, `openalex`, `pmid`, `isbn`, `issn`, `arxiv`, `pmcid` or `jid`
 - `contributions.by.local_identifier`: the OpenCitations Meta IRI of a contributor, such as `https://w3id.org/oc/meta/ra/0614010840729`
-- `contributions.by.identifiers.id`: the value of one of a contributor's identifiers, such as `0000-0003-4747-4708`
+- `contributions.by.identifiers.id`: the value of one of a contributor's identifiers, such as `0000-0003-0530-4305`
 - `contributions.by.identifiers.scheme`: the scheme of one of a contributor's identifiers. One of `orcid` or `crossref`
 - `contributions.by.family_name`: the family name of a contributor
 - `contributions.by.given_name`: the given name of a contributor
-- `contributions.by.name`: the name of a contributor recorded as a single string, such as `Zenodo`
+- `contributions.by.name`: the name of a contributor recorded as a single string, such as `Mit Press`
 
 **Convenience filters (`cf.*`):**
 
 - `cf.search.title`: words of the product's title
-- `cf.contributions_orcid`: the ORCID of a contributor, such as `0000-0003-4747-4708`
+- `cf.contributions_orcid`: the ORCID of a contributor, such as `0000-0003-0530-4305`
 - `cf.cites`: the OpenCitations Meta IRI of a product that the results cite
 - `cf.cited_by`: the OpenCitations Meta IRI of a product that cites the results
 - `cf.cites_doi`: the DOI of a product that the results cite
@@ -1698,7 +1698,7 @@ Filters in the first group use exact matching. For `cf.search.*`, matching is te
 
 **Attribute filters:**
 
-- `identifiers.id`: the value of one of the person's identifiers, such as `0000-0003-4747-4708`
+- `identifiers.id`: the value of one of the person's identifiers, such as `0000-0003-0530-4305`
 - `identifiers.scheme`: the scheme of one of the person's identifiers, currently only `orcid`
 - `given_name`: the person's given name
 - `family_name`: the person's family name
@@ -2148,49 +2148,49 @@ All filters below are accepted but currently return no matches because OpenCitat
 
 **Attribute filters:**
 
-- `identifiers.scheme`
-- `identifiers.value`
-- `acronym`
-- `currency`
-- `website`
-- `beneficiaries.identifiers.scheme`
-- `beneficiaries.identifiers.value`
-- `beneficiaries.name`
-- `beneficiaries.short_name`
-- `beneficiaries.website`
-- `beneficiaries.country`
-- `contributions.by.local_identifier`
-- `contributions.by.identifiers.scheme`
-- `contributions.by.identifiers.value`
-- `contributions.by.given_name`
-- `contributions.by.family_name`
-- `contributions.by.name`
-- `contributions.declared_affiliations.local_identifier`
-- `contributions.declared_affiliations.identifiers.scheme`
-- `contributions.declared_affiliations.identifiers.value`
-- `contributions.declared_affiliations.name`
-- `contributions.declared_affiliations.short_name`
-- `contributions.declared_affiliations.website`
-- `contributions.declared_affiliations.country`
-- `contributions.role`
-- `grant_number`
-- `funding_agency.identifiers.scheme`
-- `funding_agency.identifiers.value`
-- `funding_agency.name`
-- `funding_agency.short_name`
-- `funding_agency.website`
-- `funding_agency.country`
-- `funding_stream`
+- `identifiers.scheme`: the scheme of one of the grant's identifiers, such as `doi`, `openalex`, `url`, `urn` or `w3id`
+- `identifiers.value`: the value of one of the grant's identifiers, such as `10.3030/101095129`
+- `acronym`: the grant's acronym, such as `GraspOS`
+- `currency`: the ISO 4217 code of the currency of the funded amount, such as `EUR`
+- `website`: the website of the funded project, such as `https://graspos.eu`
+- `beneficiaries.identifiers.scheme`: the scheme of one of a beneficiary's identifiers, such as `ror`, `crossref`, `omid`, `openalex`, `url`, `urn`, `viaf` or `w3id`
+- `beneficiaries.identifiers.value`: the value of one of a beneficiary's identifiers, such as `01111rn36`
+- `beneficiaries.name`: the name of a beneficiary, such as `University of Bologna`
+- `beneficiaries.short_name`: the short name or acronym of a beneficiary, such as `UNIBO`
+- `beneficiaries.website`: the website of a beneficiary, such as `https://www.unibo.it`
+- `beneficiaries.country`: the ISO 3166-1 alpha-2 country code of a beneficiary, such as `IT`
+- `contributions.by.local_identifier`: the local identifier of a contributor, such as `https://w3id.org/oc/meta/ra/0614010840729`
+- `contributions.by.identifiers.scheme`: the scheme of one of a contributor's identifiers, such as `orcid`, `crossref`, `omid`, `openalex`, `ror`, `url`, `urn`, `viaf` or `w3id`
+- `contributions.by.identifiers.value`: the value of one of a contributor's identifiers, such as `0000-0003-0530-4305`
+- `contributions.by.given_name`: the given name of a contributor
+- `contributions.by.family_name`: the family name of a contributor
+- `contributions.by.name`: the name of a contributor recorded as a single string
+- `contributions.declared_affiliations.local_identifier`: the local identifier of a contributor's declared affiliation, such as `https://example.org/organisations/unibo`
+- `contributions.declared_affiliations.identifiers.scheme`: the scheme of an identifier of a contributor's declared affiliation, such as `ror`, `crossref`, `omid`, `openalex`, `url`, `urn`, `viaf` or `w3id`
+- `contributions.declared_affiliations.identifiers.value`: the value of an identifier of a contributor's declared affiliation, such as `01111rn36`
+- `contributions.declared_affiliations.name`: the name of a contributor's declared affiliation, such as `University of Bologna`
+- `contributions.declared_affiliations.short_name`: the short name or acronym of a contributor's declared affiliation, such as `UNIBO`
+- `contributions.declared_affiliations.website`: the website of a contributor's declared affiliation, such as `https://www.unibo.it`
+- `contributions.declared_affiliations.country`: the ISO 3166-1 alpha-2 country code of a contributor's declared affiliation, such as `IT`
+- `contributions.role`: the role of a contributor in the grant. One of `co-applicant`, `lead applicant`, `project leader`, `project manager`, `project member` or `workpackage leader`
+- `grant_number`: the number that the funder assigns to the grant, such as `101095129`
+- `funding_agency.identifiers.scheme`: the scheme of one of the funding agency's identifiers, such as `ror`, `crossref`, `omid`, `openalex`, `url`, `urn`, `viaf` or `w3id`
+- `funding_agency.identifiers.value`: the value of one of the funding agency's identifiers, such as `00k4n6c32`
+- `funding_agency.name`: the name of the funding agency, such as `European Commission`
+- `funding_agency.short_name`: the short name or acronym of the funding agency, such as `EC`
+- `funding_agency.website`: the website of the funding agency, such as `https://ec.europa.eu`
+- `funding_agency.country`: the ISO 3166-1 alpha-2 country code of the funding agency, such as `BE`
+- `funding_stream`: the grant's funding stream, such as `Horizon Europe`
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.title`
-- `cf.search.title_abstract`
-- `cf.funded_amount.from`
-- `cf.funded_amount.to`
-- `cf.duration.start.from`
-- `cf.duration.start.to`
-- `cf.duration.end.from`
+- `cf.search.title`: words of the grant's title
+- `cf.search.title_abstract`: words of the grant's title or abstract
+- `cf.funded_amount.from`: the minimum funded amount, such as `1000000`
+- `cf.funded_amount.to`: the maximum funded amount, such as `3000000`
+- `cf.duration.start.from`: the earliest start date of the grant in ISO 8601 format, such as `2023-01-01`
+- `cf.duration.start.to`: the latest start date of the grant in ISO 8601 format, such as `2023-12-31`
+- `cf.duration.end.from`: the earliest end date of the grant in ISO 8601 format, such as `2025-12-31`
 
 #call /grants?filter=grant_number:12345
 #format skg_if,to_skg_if,application/json
@@ -2244,15 +2244,15 @@ All filters below are accepted but currently return no matches because OpenCitat
 
 **Attribute filters:**
 
-- `data_source_classification`
-- `research_product_type`
-- `identifiers.scheme`
-- `identifiers.value`
-- `acronym`
+- `data_source_classification`: the kind of data source. One of `repository`, `aggregator`, `scientific database`, `journal archive`, `publisher archive` or `cris system`
+- `research_product_type`: a type of research product that the data source manages. One of `metadata`, `research data`, `literature`, `software` or `any`
+- `identifiers.scheme`: the scheme of one of the data source's identifiers, such as `doi`, `handle`, `ivoid`, `openalex`, `opendoar`, `url`, `urn` or `w3id`
+- `identifiers.value`: the value of one of the data source's identifiers, such as `10.25504/FAIRsharing.5e7082`
+- `acronym`: the data source's acronym, such as `HAL`
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.name`
+- `cf.search.name`: words of the data source's name
 
 #call /datasources?filter=research_product_type:literature
 #format skg_if,to_skg_if,application/json
@@ -2307,13 +2307,13 @@ All filters below are accepted but currently return no matches because OpenCitat
 
 **Attribute filters:**
 
-- `identifiers.scheme`
-- `identifiers.value`
+- `identifiers.scheme`: the scheme of one of the topic's identifiers, such as `wikidata`, `dbpedia`, `openalex`, `url`, `urn` or `w3id`
+- `identifiers.value`: the value of one of the topic's identifiers, such as `Q420`
 
 **Convenience filters (`cf.*`):**
 
-- `cf.search.labels`
-- `cf.search.language`
+- `cf.search.labels`: words of one of the topic's labels
+- `cf.search.language`: the ISO 639-1 code of the language of one of the topic's labels, such as `en`
 
 #call /topics?filter=cf.search.labels:biology
 #format skg_if,to_skg_if,application/json
